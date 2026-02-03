@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- APERÇU WHATSAPP PRO -->
+    <title>Islam Pilier - Rappel Spirituel</title>
+    <meta property="og:title" content="Nouveau rappel spirituel sur Islam Pilier ✨">
+    <meta property="og:description" content="Découvrez ce rappel de l'Imam en vidéo. Cliquez pour ouvrir l'application.">
+    <!-- Remplace le lien ci-dessous par le lien direct vers ton logo s'il est en ligne -->
+    <meta property="og:image" content="https://votre-site.com/logo_pro.png"> 
+    <meta property="og:type" content="video.other">
+    <meta property="og:site_name" content="Islam Pilier">
+
+    <style>
+        body { 
+            background-color: #1a0126; /* Violet Islam Pilier */
+            color: white; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; height: 100vh;
+            text-align: center;
+        }
+        .card { padding: 40px; background: rgba(255,255,255,0.05); border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); width: 80%; max-width: 400px; }
+        .logo { width: 80px; margin-bottom: 20px; }
+        .btn { 
+            background: #FDBE00; /* Or Islam Pilier */
+            color: #1a0126; padding: 18px 35px; border-radius: 50px; 
+            text-decoration: none; font-weight: 900; display: inline-block; 
+            margin-top: 30px; font-size: 16px; letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(253, 190, 0, 0.3);
+        }
+        .loader { border: 3px solid rgba(255,255,255,0.1); border-top: 3px solid #FDBE00; border-radius: 50%; width: 25px; height: 25px; animation: spin 1s linear infinite; margin: 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .footer { margin-top: 40px; font-size: 12px; color: rgba(255,255,255,0.5); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Remplace par l'URL de ton logo -->
+        <img src="https://votre-site.com/logo.png" alt="Islam Pilier" class="logo">
+        <h2>Ouverture de l'application...</h2>
+        <div class="loader"></div>
+        <p style="font-size: 14px; opacity: 0.8;">Nous vous redirigeons vers votre rappel spirituel.</p>
+        
+        <a id="open-btn" href="#" class="btn">OUVRIR DANS L'APP</a>
+    </div>
+
+    <div class="footer">
+        Disponible sur Google Play et App Store
+    </div>
+
+    <script>
+        // 1. Récupérer l'ID dans l'URL (ex: id=6f1f...)
+        const urlParams = new URLSearchParams(window.location.search);
+        const videoId = urlParams.get('id');
+        
+        // 2. Créer le lien profond (Deep Link)
+        const appLink = "islampilier://video?id=" + videoId;
+        document.getElementById('open-btn').href = appLink;
+
+        // 3. TENTATIVE D'OUVERTURE AUTOMATIQUE
+        window.location.href = appLink;
+
+        // 4. REDIRECTION VERS LE STORE si l'app n'est pas installée (après 4 secondes)
+        setTimeout(function() {
+            // Vérifie si l'utilisateur est toujours sur la page (donc l'app n'a pas ouvert)
+            if (!document.hidden) {
+                // REMPLACE PAR TON LIEN PLAY STORE RÉEL
+                window.location.href = "https://play.google.com/store/apps/details?id=com.islam_pilier.app";
+            }
+        }, 4500);
+    </script>
+</body>
+</html>
