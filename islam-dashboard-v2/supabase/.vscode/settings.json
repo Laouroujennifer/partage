@@ -1,0 +1,12 @@
+{
+  "typescript.tsserver.experimental.enableProjectDiagnostics": false,
+  "typescript.validate.enable": true,
+  "files.exclude": {
+    "supabase/functions": false
+  },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "eslint.workingDirectories": ["src"],
+  "eslint.options": {
+    "ignorePath": ".eslintignore"
+  }
+}
